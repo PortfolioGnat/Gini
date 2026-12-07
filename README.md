@@ -4,6 +4,15 @@ ___
 Below you will find different examples of visualizations that pull from a dataset called Gini. But...What is the Gini Coefficient?\
 In economics, the [Gini Coefficient](https://en.wikipedia.org/wiki/Gini_coefficient), also known as the Gini Index or Gini Ratio, measures income, wealth, or consumption inequality within a particular nation or social group.
 
+
+
+
+
+
+
+
+
+
 # **Visualization 1: Initial Attempt**
 ![Visualization 1](/gini1.png)
 
@@ -77,6 +86,15 @@ Once I enter the desired values in the "Manipulate" pop-up using the gear icon, 
 > gf_point(Gini_Coeff ~ Year_Numerical, data = long_gini, color = ~ USA) |>\
   > gf_theme(legend.position = "right") |>\
   > gf_labs(title = "", caption = "")
+
+
+
+
+
+
+
+
+
 
 # **Visualization 2: Second Attempt**
 ![Visualization 2](/gini2.png)
@@ -161,6 +179,15 @@ gf_point(Gini_Coeff ~ Year_Numerical, data = caribbean_gini, color = ~ Country.N
   gf_labs(title = "", caption = "")\
 `geom_smooth()` using method = 'loess'
 
+
+
+
+
+
+
+
+
+
 # **Visualization 3: Final Attempt**
 ![Visualization 3](/gini3.png)
 
@@ -243,6 +270,15 @@ gf_point(Gini_Coeff ~ Year_Numerical, data = caribbean_gini, color = ~ Country.N
   gf_theme(legend.position = "right") |>\
   gf_labs(title = "", caption = "")\
 `geom_smooth()` using method = 'loess'
+
+
+
+
+
+
+
+
+
 
 # Directory:
 
