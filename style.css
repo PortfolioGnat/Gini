@@ -172,6 +172,85 @@ header p {
 }
 
 /* ========================================
+   DOLLAR SIGN TITLE DECORATIONS
+======================================== */
+
+header h1::after,
+section h2::after {
+    content: " $";
+
+    display: inline-block;
+    margin-left: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #B99A55,
+        #E8DCC3,
+        #D6BD83,
+        #416B4B
+    );
+
+    background-size: 200% 200%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    font-weight: 700;
+
+    filter:
+        drop-shadow(0 0 4px rgba(185, 154, 85, 0.45));
+
+    animation: dollarSignFloat 4s ease-in-out infinite;
+}
+
+section h2::after {
+    font-size: 0.9em;
+    vertical-align: middle;
+}
+
+header h1::after {
+    font-size: 0.85em;
+    vertical-align: middle;
+}
+
+/* Alternate the section heading animation timing */
+
+section:nth-of-type(even) h2::after {
+    animation-delay: 1s;
+}
+
+section:nth-of-type(odd) h2::after {
+    animation-delay: 2s;
+}
+
+/* ========================================
+   DOLLAR SIGN FLOAT ANIMATION
+======================================== */
+
+@keyframes dollarSignFloat {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.75;
+
+        filter:
+            drop-shadow(0 0 3px rgba(185, 154, 85, 0.35));
+    }
+
+    50% {
+        transform: translateY(-4px) scale(1.12);
+        opacity: 1;
+
+        filter:
+            drop-shadow(0 0 6px rgba(214, 189, 131, 0.8))
+            drop-shadow(0 0 12px rgba(65, 107, 75, 0.45));
+    }
+}
+
+/* ========================================
    MAIN CONTENT
 ======================================== */
 
