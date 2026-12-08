@@ -31,16 +31,18 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
+
     background:
         linear-gradient(
-            rgba(20, 35, 27, 0.48),
-            rgba(20, 35, 27, 0.62)
+            rgba(20, 35, 27, 0.28),
+            rgba(20, 35, 27, 0.40)
         ),
         url("gini-background.jpg");
 
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+
     pointer-events: none;
     z-index: -1;
 }
@@ -207,14 +209,24 @@ section {
         box-shadow 0.3s ease;
 }
 
+/* ========================================
+   BRIGHTER GOLD CARD HOVER GLOW
+======================================== */
+
 section:hover {
     transform: translateY(-4px);
+
     background: rgba(19, 32, 25, 0.94);
-    border-color: rgba(214, 189, 131, 0.85);
+
+    border-color: rgba(242, 220, 166, 1);
 
     box-shadow:
         0 8px 30px rgba(0, 0, 0, 0.35),
-        0 0 18px rgba(185, 154, 85, 0.2);
+        0 0 12px rgba(214, 189, 131, 0.65),
+        0 0 28px rgba(185, 154, 85, 0.55),
+        0 0 48px rgba(185, 154, 85, 0.35),
+        0 0 70px rgba(242, 220, 166, 0.20),
+        inset 0 0 18px rgba(214, 189, 131, 0.12);
 }
 
 /* ========================================
