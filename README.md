@@ -193,83 +193,179 @@ gf_point(Gini_Coeff ~ Year_Numerical, data = caribbean_gini, color = ~ Country.N
 
 ## The image shows the Gini coefficients for all of the Caribbean countries included in the dataset at certain numerical years. It has also been color-coded by individual country.
 
-For visualization three, I chose a smoothed scatterplot. In this visualization, the information that is depicted is the numerical year on the x-axis, the Gini coefficient on the y-axis, all color-coded by country as depicted by the guide. Here I focused on Caribbean countries to make the country list shorter, but to also selfishly discover more unique information about the area of the world that I come from.\
-In the visualization, you can really see which countries lacked data, as those were not smoothed and only had one or two data points. As for the data that was able to be smoothed, there isn’t much of a pattern. The only identifiable pattern or similarity is really shared between Belize and Jamaica. They fluctuate in dramatic ups and downs but even still, they are not truly similar enough to be an interesting pattern.\
-I can appreciate the fact that almost all countries start with or are headed towards more economic equality as economic equality is always amazing. However, an interesting deviation from that trend would be Belize. In Belize’s data, you can truly see how they started with a steep slope of economic inequality. Historically, Belize was invaded and occupied by British colonial rulers and greedy timber corporations that came to steal resources from Belize, hence the bad head start as depicted. The big three contributing factors post-research I would say are: how land was cut up disproportionately to satisfy the timber corporations' needs, most of the population being stuck in low-wage jobs, as well as having a singular resource export-driven industry.
-Something I did not like in this visualization was the lack of data. It was a little disappointing to not have as much data to work with. Another thing that I did not enjoy was not being able to figure out how to make the unsmoothed points larger in the spirit of better depicting and differentiating them from the data points of smoothed countries as shown. I think it can get a little confusing when looking at it because some points are too close to one another. The singular or dual-pointed data is the easiest to miss due to data points being aesthetically similar in both color and size.
+For visualization four, I decided to build upon visualization three. I thought that the last one was a good idea, but it needed some work in terms of getting cleaned up. I wanted to add a title and eliminate the periods in the names of the legend, x-axis, and y-axis. I also wanted to bring out the points on the scatter plot that only had 1-2 Gini coefficient entries so that they could be more visible.
 
 ## Notes/Commentary:
-1. Reiterating the points made in the description before this, one of the elements that I personally did not enjoy about this visualization is the lack of data despite honing in on a more specific grouping of countries from the dataset.
-2. It does, however, offer the space to provide more nuanced and specific information, just like with Belize and the aforementioned issues that were associated with the high levels of inequality before the eventual leveling out.
-3. The countries that did not provide enough unsmoothed points are essentially indistinguishable in terms of color and size.
-4. Not only are the points almost indistinguishable in color and size, they are also very close to the other points, which combined makes it impossible to pick them apart.
+1. As mentioned above, the new visual adds a title to give readers/viewers additional information about what they are looking at.
+2. The new version emphasizes the points from the countries that had the least amount of data so that they could be more visible.
+3. The boldening and enlarging of the legend aid those with vision impairments in being able to see it better.
+4. Eliminating the periods in the legend and the x and y axes also helps mitigate potential confusion as well as makes it visually appealing.
 
-### The visualization has made major improvements in comparison to the first iteration. The information itself has been condensed down but still suffers from inadequate visual aspects that can be worked on.
+### The visualization has made major improvements in comparison to the first and second iterations. The information itself has been condensed down and no longer suffers from inadequate visual aspects that it previously suffered from.
 ___
-## RStudio Code for Second Attempt:
+## RStudio Code for Third Attempt:
 
-gini <-read.csv('shared/gini.csv')
-> This loads the gini coefficient dataset into RStudio.
+gini <- read.csv("shared/gini.csv")
+> This loads the Gini coefficient dataset into RStudio.
 
 View(gini)
 > Displays the dataset as a table in a separate window within RStudio.
 
 gini <- gini[, colSums(is.na(gini)) != nrow(gini)]
-> Removes the columns that are full of N/A's
+> Removes columns that contain nothing but N/A values.\
+> This helps eliminate unnecessary information from the dataset.
 
+library(dplyr)
 library(tidyr)
-> Loads a new package into RStudio.
+library(ggplot2)
+> This loads all of the packages that we need.
 
-long_gini <- gini %>% pivot_longer(cols = starts_with('X'),names_to = 'Year',values_to = 'Gini_Coeff')
-> Converts the dataset from wide to long format by creating a new separate spreadsheet called "long_gini".
+long_gini <- gini %>%
+  pivot_longer(
+    cols = starts_with("X"),
+    names_to = "Year",
+    values_to = "Gini_Coeff"
+  )
+> This converts the dataset from wide to long format by creating a new dataset called "long_gini".
 
 View(long_gini)
-> Displays the dataset as a table in a separate window within RStudio.
+> Displays the reorganized dataset as a table.
 
 long_gini$Indicator.Code <- NULL
-> Deletes the "Indicator Code" column that contains irrelevant information.
+> Deletes the indicator code column.
 
 long_gini$Indicator.Name <- NULL
-> Deletes the "Indicator Name" column that contains irrelevant information.
+> Deletes the indicator name column.
 
 long_gini$Country.Code <- NULL
-> Deletes the "Country Code" column that contains irrelevant information.
+> Deletes the country code column.
 
-long_gini <- long_gini %>% filter(!is.na(Gini_Coeff))
-> This deletes all the N/A rows in the "Gini_Coeff" column.
+long_gini <- long_gini %>%
+  filter(!is.na(Gini_Coeff))
+> Removes the rows that contain N/A values in the gini coeff column.
 
-long_gini$Year_Numerical <- substr(long_gini$Year, nchar(long_gini$Year) - 3, nchar(long_gini$Year))
-> This code extracts all the values from the "Year" column in the "long_gini" dataset and saves it as a new column named "Year_Numerical".
+long_gini$Year_Numerical <- substr(
+  long_gini$Year,
+  nchar(long_gini$Year) - 3,
+  nchar(long_gini$Year)
+)
+> Extracts the numerical value from the year column to eliminate the variable.
 
-long_gini$Year_Numerical <- as.numeric(long_gini$Year_Numerical)
-> The code that was copied into the "Year_Numerical column gets converted into strictly numerical values by excluding the "x" variable that we originally started with.
+long_gini$Year_Numerical <- as.numeric(
+  long_gini$Year_Numerical
+)
+> Converts the values in year numerical to strictly numerical values so that it can be plotted properly.
 
-caribbean_gini <- filter(long_gini, Country.Name=='Barbados' | Country.Name=='Belize' | Country.Name=='Dominican Republic' | Country.Name=='Guyana' | Country.Name=='Haiti' | Country.Name=='Jamaica' | Country.Name=='Suriname' | Country.Name=='Trinidad and Tobago')
-> I reverse-engineered this line of code from the classroom exercise code provided:\
-> us_canada_gini = filter(long_gini, Country.Name=='United States' | Country.Name == 'Canada')\
-> What this code essentially does is hand-select all of the desired countries by separating them out of the "long_gini" dataset and creating a new dataset named "caribbean_gini".
+caribbean_gini <- filter(
+  long_gini,
+  Country.Name == "Barbados" |
+  Country.Name == "Belize" |
+  Country.Name == "Dominican Republic" |
+  Country.Name == "Guyana" |
+  Country.Name == "Haiti" |
+  Country.Name == "Jamaica" |
+  Country.Name == "Suriname" |
+  Country.Name == "Trinidad and Tobago"
+)
+> Filters out Caribbean countries and creates a new dataset called caribbean_gini.
 
 View(caribbean_gini)
-> Displays the dataset as a table in a separate window within RStudio.
+> Displayed the dataset as a table.
+
+caribbean_gini$Size <- ave(
+  caribbean_gini$Country.Name,
+  caribbean_gini$Country.Name,
+  FUN = length
+)
+> This creates a column called size.
+
+caribbean_gini$Size <- ifelse(
+  caribbean_gini$Size <= 2,
+  4,
+  2
+)
+> This creates an if-else statement that changes the values in the size column to 2 or 4 based on the number of gini coefficient entries each country has.
+
+View(caribbean_gini)
+> Displays the updated dataset, including the new Size column.
 
 mplot(caribbean_gini)
-> This asks the software to plot the data as a visualization. It then prompts you with the following:
+> Asks RStudio to create an exploratory visualization
 
-1: 1-variable (histogram, density plot, etc.)\
-2: 2-variable (scatter, boxplot, etc.)
-> Select one by entering a value for the visualization you would like to create.
-
+1: 1-variable (histogram, density plot, etc.)
+2: 2-variable (scatterplot, boxplot, etc.)
 Selection: 2
-> I chose the second value to produce a scatterplot.
+> Choose the second option to create a scatterplot.\
+> The manipulate window allows me to experiment with different variables and visualization settings.
 
-Once I enter the desired values in the "Manipulate" pop-up using the gear icon, the expression of the visualization is as follows:
-> `geom_smooth()` using method = 'loess'\
+ggplot(
+  caribbean_gini,
+  aes(
+    x = Year_Numerical,
+    y = Gini_Coeff,
+    color = Country.Name
+  )
+) +
+> Creates the individual scatterplot points.
 
-gf_point(Gini_Coeff ~ Year_Numerical, data = caribbean_gini, color = ~ Country.Name) |>\
-  gf_smooth() |>\
-  gf_theme(legend.position = "right") |>\
-  gf_labs(title = "", caption = "")\
-`geom_smooth()` using method = 'loess'
+  geom_point(
+    aes(size = Size)
+  ) +
+> Adds a smoothed trend line for each country.
+
+  geom_smooth(
+    aes(group = Country.Name),
+    method = "loess",
+    se = FALSE,
+    linewidth = 1
+  ) +
+> Uses the actual numerical values in the Size column.
+
+  scale_size_identity() +
+> Changes the title, axis labels, and legend heading.
+
+  labs(
+    title = "Gini Coefficient Trends Across Caribbean Countries",
+    x = "Year",
+    y = "Gini Coefficient",
+    color = "Country",
+    caption = ""
+  ) +
+> Customizes the appearance of the visualization.
+
+  theme(
+    legend.position = "right",
+> Changes the position of the legend.
+
+  plot.title = element_text(
+      size = 18,
+      face = "bold",
+      hjust = 0.5
+    ),
+> Centers the title and makes it bold.
+
+  axis.title = element_text(
+      size = 13,
+      face = "bold"
+    ),
+> Makes both axis titles bold.
+
+   axis.text = element_text(
+      size = 11
+    ),
+> Adjusts the size of the axis numbers.
+
+   legend.title = element_text(
+      size = 12,
+      face = "bold"
+    ),
+> Makes the legend heading bold.
+
+   legend.text = element_text(
+      size = 10
+    )
+  )
+> Adjusts the size of the country names in the legend.
 
 
 
