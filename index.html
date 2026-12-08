@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Gini Coefficient data visualizations exploring economic inequality across countries, with a focus on Caribbean countries."
+    >
+
+    <title>Gini Coefficient | Data Visualization Portfolio</title>
+
+    <!-- Main Website Styling -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Mobile Navigation Styling -->
+    <link rel="stylesheet" href="mobile-nav.css">
+
+    <!-- Gini Page-Specific Styling -->
+    <style>
+        .page-content {
+            padding-top: 0;
+        }
+
+        .sidebar .sidebar-section-label {
+            margin: 22px 0 8px;
+            color: #B99A55;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .sidebar a.sidebar-sub-link {
+            padding-left: 24px;
+            font-size: .94rem;
+            color: #C6C1AE;
+        }
+
+        .sidebar a.sidebar-sub-link:hover {
+            color: #E8DCC3;
+        }
+
+        .gini-intro,
+        .gini-card {
+            scroll-margin-top: 24px;
+        }
+
+        .gini-card h2,
+        .gini-intro h2 {
+            color: #E8DCC3;
+        }
+
+        .gini-card h3 {
+            color: #B99A55;
+            margin-top: 1.5rem;
+        }
+
+        .visualization-image {
+            display: block;
+            width: min(100%, 1000px);
+            height: auto;
+            margin: 22px auto;
+            border: 1px solid rgba(185, 154, 85, .5);
+            border-radius: 12px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+        }
+
+        .code-details {
+            margin-top: 24px;
+            border: 1px solid rgba(185, 154, 85, .42);
+            border-radius: 12px;
+            background: rgba(32, 39, 36, .65);
+            overflow: hidden;
+        }
+
+        .code-details summary {
+            cursor: pointer;
+            padding: 15px 18px;
+            color: #E8DCC3;
+            font-weight: 700;
+        }
+
+        .code-details summary:hover {
+            background: rgba(185, 154, 85, .12);
+        }
+
+        .code-body {
+            padding: 0 18px 18px;
+            overflow-x: auto;
+        }
+
+        .code-body pre {
+            margin: 0;
+            padding: 16px;
+            border-radius: 8px;
+            background: rgba(10, 15, 13, .88);
+            border: 1px solid rgba(185, 154, 85, .22);
+            color: #E8DCC3;
+            white-space: pre;
+            overflow-x: auto;
+            line-height: 1.55;
+            font-size: .9rem;
+        }
+
+        .commentary-list li {
+            margin-bottom: 10px;
+        }
+
+        .conclusion {
+            color: #E8DCC3;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .dataset-directory a {
+            display: inline-block;
+            margin: 4px 14px 4px 0;
+        }
+
+        @media (max-width: 768px) {
+            .visualization-image {
+                margin: 16px auto;
+            }
+
+            .code-body {
+                padding: 0 12px 12px;
+            }
+
+            .code-body pre {
+                font-size: .82rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================
+         MOBILE NAVIGATION
+    ======================================== -->
+
+    <button
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="main-navigation"
+    >
+        &#9776;
+    </button>
+
+    <div
+        class="mobile-nav-backdrop"
+        id="mobile-nav-backdrop"
+        aria-hidden="true"
+    ></div>
+
+
+    <!-- ========================================
+         SIDEBAR NAVIGATION
+    ======================================== -->
+
+    <nav
+        class="sidebar"
+        id="main-navigation"
+        aria-label="Main navigation"
+    >
+
+        <h2>Gini Portfolio</h2>
+
+        <a href="#home">Overview</a>
+        <a href="#dataset-description">About the Gini Coefficient</a>
+
+        <div class="sidebar-section-label">Visualizations</div>
+
+        <a href="#visualization-1">01 · Initial Attempt</a>
+        <a class="sidebar-sub-link" href="#notes-1">Notes &amp; Commentary</a>
+        <a class="sidebar-sub-link" href="#code-1">RStudio Code</a>
+
+        <a href="#visualization-2">02 · Second Attempt</a>
+        <a class="sidebar-sub-link" href="#notes-2">Notes &amp; Commentary</a>
+        <a class="sidebar-sub-link" href="#code-2">RStudio Code</a>
+
+        <a href="#visualization-3">03 · Final Attempt</a>
+        <a class="sidebar-sub-link" href="#notes-3">Notes &amp; Commentary</a>
+        <a class="sidebar-sub-link" href="#code-3">RStudio Code</a>
+
+        <div class="sidebar-section-label">Other Projects</div>
+
+        <a href="https://portfoliognat.github.io/Home/">← Back to Home</a>
+        <a href="https://portfoliognat.github.io/MPG/">MPG Dataset</a>
+        <a href="https://portfoliognat.github.io/Maps/">Map Datasets</a>
+
+    </nav>
+
+
+    <!-- ========================================
+         MAIN PAGE CONTENT
+    ======================================== -->
+
+    <div class="page-content">
+
+        <header id="home">
+            <h1>Gini Coefficient Dataset</h1>
+            <p>Exploring economic inequality through data visualization.</p>
+        </header>
+
+        <main>
+
+            <!-- DATASET INTRODUCTION -->
+
+            <section class="gini-intro" id="dataset-description">
+
+                <h2>About the Gini Coefficient</h2>
+
+                <p>
+                    Below you will find different examples of visualizations
+                    that pull from a dataset called Gini. But... What is the
+                    Gini Coefficient?
+                </p>
+
+                <p>
+                    In economics, the
+                    <a
+                        href="https://en.wikipedia.org/wiki/Gini_coefficient"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >Gini Coefficient</a>,
+                    also known as the Gini Index or Gini Ratio, measures
+                    income, wealth, or consumption inequality within a
+                    particular nation or social group.
+                </p>
+
+                <p>
+                    This project follows the development of three
+                    visualizations, beginning with a comparison of the
+                    United States and other countries before narrowing
+                    the focus to Caribbean countries.
+                </p>
+
+            </section>
+
+
+            <!-- ========================================
+                 VISUALIZATION 1
+            ======================================== -->
+
+            <section class="gini-card" id="visualization-1">
+
+                <h2>Visualization 1: Initial Attempt</h2>
+
+                <img
+                    class="visualization-image"
+                    src="gini1.png"
+                    alt="Initial Gini coefficient scatterplot comparing the United States with other countries."
+                >
+
+                <p>
+                    The image shows the Gini coefficient at a certain
+                    numerical year. It has also been color-coded based
+                    on whether or not it is the USA or "Other Countries".
+                </p>
+
+                <p>
+                    I decided to create a scatterplot as it shows the Gini
+                    coefficient in the USA comparatively to the rest of
+                    the world. For the USA, wealth inequality started
+                    lower and then rose by about 10%.
+                </p>
+
+                <p>
+                    As for the other countries, it seems that a lot of
+                    them that are placed towards the bottom of the
+                    scatterplot follow a similar pattern despite the
+                    inability to tell them apart.
+                </p>
+
+                <p>
+                    Another pattern for the "Other Countries" is that
+                    the higher the wealth inequality, the more sporadic
+                    the information gets.
+                </p>
+
+                <p>
+                    This could also be because countries with higher
+                    economic inequality failed to report their Gini
+                    coefficient consistently throughout the years.
+                    However, it can have multiple contributing unknown
+                    factors, which is why this visualization may be
+                    difficult to read.
+                </p>
+
+                <p>
+                    Generally, when you look at the data as one body
+                    of information, you can only take away that economic
+                    inequality is spread so far beyond the scope of
+                    anything interpretable in this state, excluding the
+                    trend of the Gini Coefficient in the United States.
+                </p>
+
+                <p>
+                    Most percentages of inequality range from twenty
+                    to sixty percent, with some outliers reaching
+                    seventy and one slightly above that.
+                </p>
+
+                <h3 id="notes-1">Notes / Commentary</h3>
+
+                <ol class="commentary-list">
+                    <li>
+                        Something that I personally did not enjoy about
+                        this visualization is how many countries are
+                        included. There is only so much space given to
+                        depict tangible information while loading it
+                        with as many perspectives as possible.
+                    </li>
+
+                    <li>
+                        I also wished that there were lines
+                        (<a href="https://en.wikipedia.org/wiki/Smoothing"
+                        target="_blank" rel="noopener noreferrer">smoothing</a>)
+                        going through the points that correspond to
+                        their respective countries, even if it were
+                        to be non-descript.
+                    </li>
+
+                    <li>
+                        It would allow for some type of visualization
+                        by way of trends and to see more clearly what
+                        countries had missing data through a specific
+                        period of time.
+                    </li>
+
+                    <li>
+                        The visualization can also be cleaned up by
+                        eliminating the underscores in the names of
+                        the variables on the x and y axes.
+                    </li>
+
+                    <li>
+                        It could have used its own title defining and
+                        further depicting/explaining what the visual
+                        pertains to.
+                    </li>
+                </ol>
+
+                <p class="conclusion">
+                    It looks readable initially, but it lacks the
+                    specificity needed to tell a clear, tangible story.
+                    There are also a few aesthetic elements that could
+                    definitely be improved upon.
+                </p>
+
+
+                <!-- INITIAL ATTEMPT CODE -->
+
+                <details class="code-details" id="code-1">
+
+                    <summary>View RStudio Code for Initial Attempt</summary>
+
+                    <div class="code-body">
+
+<pre><code>gini &lt;- read.csv('shared/gini.csv')
+
+# This loads the Gini coefficient dataset into RStudio.
+
+View(gini)
+
+# Displays the dataset as a table in a separate window within RStudio.
+
+gini &lt;- gini[, colSums(is.na(gini)) != nrow(gini)]
+
+# Removes the columns that are full of N/A's.
+
+library(tidyr)
+
+# Loads a new package into RStudio.
+
+long_gini &lt;- gini %&gt;%
+  pivot_longer(
+    cols = starts_with('X'),
+    names_to = 'Year',
+    values_to = 'Gini_Coeff'
+  )
+
+# Converts the dataset from wide to long format.
+
+long_gini$Indicator.Code &lt;- NULL
+
+# Deletes the Indicator Code column.
+
+long_gini$Indicator.Name &lt;- NULL
+
+# Deletes the Indicator Name column.
+
+long_gini$Country.Code &lt;- NULL
+
+# Deletes the Country Code column.
+
+long_gini &lt;- long_gini %&gt;%
+  filter(!is.na(Gini_Coeff))
+
+# Removes rows with missing Gini coefficient values.
+
+long_gini$Year_Numerical &lt;- substr(
+  long_gini$Year,
+  nchar(long_gini$Year) - 3,
+  nchar(long_gini$Year)
+)
+
+# Extracts the year from the original Year column.
+
+long_gini$Year_Numerical &lt;- as.numeric(
+  long_gini$Year_Numerical
+)
+
+# Converts the year values into numerical values.
+
+long_gini$USA &lt;- ifelse(
+  long_gini$Country.Name == 'United States',
+  'USA',
+  'Other Countries'
+)
+
+# Creates a new column distinguishing the USA
+# from all other countries.
+
+mplot(long_gini)
+
+# Opens the visualization selection menu.
+# Selection: 2
+# I chose the second option to produce a scatterplot.
+
+gf_point(
+  Gini_Coeff ~ Year_Numerical,
+  data = long_gini,
+  color = ~ USA
+) |&gt;
+  gf_theme(legend.position = "right") |&gt;
+  gf_labs(title = "", caption = "")</code></pre>
+
+                    </div>
+                </details>
+
+            </section>
+
+
+            <!-- ========================================
+                 VISUALIZATION 2
+            ======================================== -->
+
+            <section class="gini-card" id="visualization-2">
+
+                <h2>Visualization 2: Second Attempt</h2>
+
+                <img
+                    class="visualization-image"
+                    src="gini2.png"
+                    alt="Smoothed scatterplot showing Gini coefficients for selected Caribbean countries."
+                >
+
+                <p>
+                    The image shows the Gini coefficients for all of
+                    the Caribbean countries included in the dataset
+                    at certain numerical years. It has also been
+                    color-coded by individual country.
+                </p>
+
+                <p>
+                    For visualization two, I chose a smoothed scatterplot.
+                    In this visualization, the information that is
+                    depicted is the numerical year on the x-axis,
+                    the Gini coefficient on the y-axis, all color-coded
+                    by country as depicted by the guide. Here I focused
+                    on Caribbean countries to make the country list
+                    shorter, but also selfishly discover more unique
+                    information about the area of the world that I
+                    come from.
+                </p>
+
+                <p>
+                    In the visualization, you can really see which
+                    countries lacked data, as those were not smoothed
+                    and only had one or two data points. As for the
+                    data that was able to be smoothed, there isn't
+                    much of a pattern. The only identifiable pattern
+                    or similarity is really shared between Belize and
+                    Jamaica. They fluctuate in dramatic ups and downs
+                    but even still, they are not truly similar enough
+                    to be an interesting pattern.
+                </p>
+
+                <p>
+                    I can appreciate the fact that almost all countries
+                    start with or are headed towards more economic
+                    equality as economic equality is always amazing.
+                    However, an interesting deviation from that trend
+                    would be Belize. In Belize's data, you can truly
+                    see how they started with a steep slope of economic
+                    inequality.
+                </p>
+
+                <p>
+                    Historically, Belize was invaded and occupied by
+                    British colonial rulers and greedy timber
+                    corporations that came to steal resources from
+                    Belize, hence the bad head start as depicted.
+                    The big three contributing factors post-research
+                    I would say are: how land was cut up disproportionately
+                    to satisfy the timber corporations' needs, most
+                    of the population being stuck in low-wage jobs,
+                    as well as having a singular resource export-driven
+                    industry.
+                </p>
+
+                <p>
+                    Something I did not like in this visualization was
+                    the lack of data. It was a little disappointing
+                    to not have as much data to work with. Another
+                    thing that I did not enjoy was not being able to
+                    figure out how to make the unsmoothed points larger
+                    in the spirit of better depicting and differentiating
+                    them from the data points of smoothed countries
+                    as shown. I think it can get a little confusing
+                    when looking at it because some points are too
+                    close to one another. The singular or dual-pointed
+                    data is the easiest to miss due to data points
+                    being aesthetically similar in both color and size.
+                </p>
+
+                <h3 id="notes-2">Notes / Commentary</h3>
+
+                <ol class="commentary-list">
+                    <li>
+                        Reiterating the points made in the description
+                        before this, one of the elements that I personally
+                        did not enjoy about this visualization is the
+                        lack of data despite honing in on a more specific
+                        grouping of countries from the dataset.
+                    </li>
+
+                    <li>
+                        It does, however, offer the space to provide
+                        more nuanced and specific information, just
+                        like with Belize and the aforementioned issues
+                        that were associated with the high levels of
+                        inequality before the eventual leveling out.
+                    </li>
+
+                    <li>
+                        The countries that did not provide enough
+                        unsmoothed points are essentially indistinguishable
+                        in terms of color and size.
+                    </li>
+
+                    <li>
+                        Not only are the points almost indistinguishable
+                        in color and size, they are also very close to
+                        the other points, which combined makes it
+                        impossible to pick them apart.
+                    </li>
+                </ol>
+
+                <p class="conclusion">
+                    The visualization has made major improvements in
+                    comparison to the first iteration. The information
+                    itself has been condensed down but still suffers
+                    from inadequate visual aspects that can be worked on.
+                </p>
+
+
+                <!-- SECOND ATTEMPT CODE -->
+
+                <details class="code-details" id="code-2">
+
+                    <summary>View RStudio Code for Second Attempt</summary>
+
+                    <div class="code-body">
+
+<pre><code>gini &lt;- read.csv('shared/gini.csv')
+
+# This loads the Gini coefficient dataset into RStudio.
+
+View(gini)
+
+# Displays the dataset as a table in a separate window.
+
+gini &lt;- gini[, colSums(is.na(gini)) != nrow(gini)]
+
+# Removes columns that are full of N/A values.
+
+library(tidyr)
+
+# Loads a new package into RStudio.
+
+long_gini &lt;- gini %&gt;%
+  pivot_longer(
+    cols = starts_with('X'),
+    names_to = 'Year',
+    values_to = 'Gini_Coeff'
+  )
+
+# Converts the dataset from wide to long format.
+
+View(long_gini)
+
+# Displays the reorganized dataset.
+
+long_gini$Indicator.Code &lt;- NULL
+
+# Deletes the Indicator Code column.
+
+long_gini$Indicator.Name &lt;- NULL
+
+# Deletes the Indicator Name column.
+
+long_gini$Country.Code &lt;- NULL
+
+# Deletes the Country Code column.
+
+long_gini &lt;- long_gini %&gt;%
+  filter(!is.na(Gini_Coeff))
+
+# Removes rows with missing Gini coefficient values.
+
+long_gini$Year_Numerical &lt;- substr(
+  long_gini$Year,
+  nchar(long_gini$Year) - 3,
+  nchar(long_gini$Year)
+)
+
+# Extracts the numerical year from the Year column.
+
+long_gini$Year_Numerical &lt;- as.numeric(
+  long_gini$Year_Numerical
+)
+
+# Converts the year values into numerical values.
+
+caribbean_gini &lt;- filter(
+  long_gini,
+  Country.Name == 'Barbados' |
+  Country.Name == 'Belize' |
+  Country.Name == 'Dominican Republic' |
+  Country.Name == 'Guyana' |
+  Country.Name == 'Haiti' |
+  Country.Name == 'Jamaica' |
+  Country.Name == 'Suriname' |
+  Country.Name == 'Trinidad and Tobago'
+)
+
+# Selects the eight Caribbean countries for comparison.
+
+View(caribbean_gini)
+
+# Displays the selected country data.
+
+mplot(caribbean_gini)
+
+# Opens the visualization selection menu.
+# Selection: 2
+# I chose the second option to produce a scatterplot.
+
+gf_point(
+  Gini_Coeff ~ Year_Numerical,
+  data = caribbean_gini,
+  color = ~ Country.Name
+) |&gt;
+  gf_smooth() |&gt;
+  gf_theme(legend.position = "right") |&gt;
+  gf_labs(title = "", caption = "")</code></pre>
+
+                    </div>
+                </details>
+
+            </section>
+
+
+            <!-- ========================================
+                 VISUALIZATION 3
+            ======================================== -->
+
+            <section class="gini-card" id="visualization-3">
+
+                <h2>Visualization 3: Final Attempt</h2>
+
+                <img
+                    class="visualization-image"
+                    src="gini3.png"
+                    alt="Final polished Gini coefficient scatterplot for Caribbean countries, with smoothed trends and enlarged points for countries with limited observations."
+                >
+
+                <p>
+                    The image shows the Gini coefficients for all of
+                    the Caribbean countries included in the dataset
+                    at certain numerical years. It has also been
+                    color-coded by individual country.
+                </p>
+
+                <p>
+                    For visualization four, I decided to build upon
+                    visualization three. I thought that the last one
+                    was a good idea, but it needed some work in terms
+                    of getting cleaned up. I wanted to add a title and
+                    eliminate the periods in the names of the legend,
+                    x-axis, and y-axis. I also wanted to bring out the
+                    points on the scatter plot that only had 1-2 Gini
+                    coefficient entries so that they could be more
+                    visible.
+                </p>
+
+                <h3 id="notes-3">Notes / Commentary</h3>
+
+                <ol class="commentary-list">
+                    <li>
+                        As mentioned above, the new visual adds a title
+                        to give readers/viewers additional information
+                        about what they are looking at.
+                    </li>
+
+                    <li>
+                        The new version emphasizes the points from
+                        the countries that had the least amount of
+                        data so that they could be more visible.
+                    </li>
+
+                    <li>
+                        The boldening and enlarging of the legend
+                        aid those with vision impairments in being
+                        able to see it better.
+                    </li>
+
+                    <li>
+                        Eliminating the periods in the legend and
+                        the x and y axes also helps mitigate potential
+                        confusion as well as makes it visually appealing.
+                    </li>
+                </ol>
+
+                <p class="conclusion">
+                    The visualization has made major improvements in
+                    comparison to the first and second iterations.
+                    The information itself has been condensed down
+                    and no longer suffers from inadequate visual
+                    aspects that it previously suffered from.
+                </p>
+
+
+                <!-- FINAL ATTEMPT CODE -->
+
+                <details class="code-details" id="code-3">
+
+                    <summary>View RStudio Code for Final Attempt</summary>
+
+                    <div class="code-body">
+
+<pre><code>gini &lt;- read.csv("shared/gini.csv")
+
+# This loads the Gini coefficient dataset into RStudio.
+
+View(gini)
+
+# Displays the dataset as a table.
+
+gini &lt;- gini[, colSums(is.na(gini)) != nrow(gini)]
+
+# Removes columns that contain nothing but N/A values.
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Loads all of the packages that we need.
+
+long_gini &lt;- gini %&gt;%
+  pivot_longer(
+    cols = starts_with("X"),
+    names_to = "Year",
+    values_to = "Gini_Coeff"
+  )
+
+# Converts the dataset from wide to long format.
+
+View(long_gini)
+
+# Displays the reorganized dataset.
+
+long_gini$Indicator.Code &lt;- NULL
+long_gini$Indicator.Name &lt;- NULL
+long_gini$Country.Code &lt;- NULL
+
+# Deletes the indicator code, indicator name,
+# and country code columns.
+
+long_gini &lt;- long_gini %&gt;%
+  filter(!is.na(Gini_Coeff))
+
+# Removes rows containing missing Gini coefficient values.
+
+long_gini$Year_Numerical &lt;- substr(
+  long_gini$Year,
+  nchar(long_gini$Year) - 3,
+  nchar(long_gini$Year)
+)
+
+# Extracts the numerical year from the Year column.
+
+long_gini$Year_Numerical &lt;- as.numeric(
+  long_gini$Year_Numerical
+)
+
+# Converts the year values into numerical values.
+
+caribbean_gini &lt;- filter(
+  long_gini,
+  Country.Name == "Barbados" |
+  Country.Name == "Belize" |
+  Country.Name == "Dominican Republic" |
+  Country.Name == "Guyana" |
+  Country.Name == "Haiti" |
+  Country.Name == "Jamaica" |
+  Country.Name == "Suriname" |
+  Country.Name == "Trinidad and Tobago"
+)
+
+# Filters out Caribbean countries and creates
+# a new dataset called caribbean_gini.
+
+View(caribbean_gini)
+
+# Displays the selected country data.
+
+caribbean_gini$Size &lt;- ave(
+  caribbean_gini$Country.Name,
+  caribbean_gini$Country.Name,
+  FUN = length
+)
+
+# Creates a column called Size.
+# ave() groups rows by Country.Name.
+# FUN = length counts the number of observations per country.
+
+caribbean_gini$Size &lt;- ifelse(
+  caribbean_gini$Size &lt;= 2,
+  4,
+  2
+)
+
+# Changes the values in Size to 4 for countries
+# with 1 or 2 observations, and 2 for countries
+# with more than 2 observations.
+
+View(caribbean_gini)
+
+# Displays the updated dataset, including the Size column.
+
+mplot(caribbean_gini)
+
+# Opens the visualization selection menu.
+# Selection: 2
+# Choose the second option to create a scatterplot.
+
+ggplot(
+  caribbean_gini,
+  aes(
+    x = Year_Numerical,
+    y = Gini_Coeff,
+    color = Country.Name
+  )
+) +
+
+  geom_point(
+    aes(size = Size)
+  ) +
+
+  geom_smooth(
+    aes(group = Country.Name),
+    method = "loess",
+    se = FALSE,
+    linewidth = 1
+  ) +
+
+  scale_size_identity() +
+
+  labs(
+    title = "Gini Coefficient Trends Across Caribbean Countries",
+    x = "Year",
+    y = "Gini Coefficient",
+    color = "Country",
+    caption = ""
+  ) +
+
+  theme(
+    legend.position = "right",
+
+    plot.title = element_text(
+      size = 18,
+      face = "bold",
+      hjust = 0.5
+    ),
+
+    axis.title = element_text(
+      size = 13,
+      face = "bold"
+    ),
+
+    axis.text = element_text(
+      size = 11
+    ),
+
+    legend.title = element_text(
+      size = 12,
+      face = "bold"
+    ),
+
+    legend.text = element_text(
+      size = 10
+    )
+  )</code></pre>
+
+                    </div>
+                </details>
+
+            </section>
+
+
+            <!-- ========================================
+                 DATASET DIRECTORY
+            ======================================== -->
+
+            <section class="dataset-directory" id="directory">
+
+                <h2>Dataset Directory</h2>
+
+                <p>
+                    <a href="https://portfoliognat.github.io/Home/">
+                        Go Back Home
+                    </a>
+                </p>
+
+                <h3>Other Dataset Projects</h3>
+
+                <a href="https://portfoliognat.github.io/MPG/">
+                    MPG (Miles Per Gallon) Dataset
+                </a>
+
+                <a href="https://portfoliognat.github.io/Maps/">
+                    Map Datasets
+                </a>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>Gini Coefficient Dataset</p>
+            <p>Exploring economic inequality through data visualization.</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ========================================
+         ACTIVE SIDEBAR NAVIGATION
+    ======================================== -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const sidebarLinks = Array.from(
+                document.querySelectorAll('.sidebar a[href^="#"]')
+            );
+
+            const trackedLinks = sidebarLinks
+                .map(link => {
+                    const targetId = decodeURIComponent(
+                        link.getAttribute("href").slice(1)
+                    );
+
+                    const target = document.getElementById(targetId);
+
+                    return target ? { link, target } : null;
+                })
+                .filter(Boolean);
+
+            if (!trackedLinks.length) return;
+
+            function updateActiveLink() {
+                const marker = window.innerHeight * 0.35;
+                let current = trackedLinks[0];
+
+                for (const item of trackedLinks) {
+                    if (
+                        item.target.getBoundingClientRect().top <= marker
+                    ) {
+                        current = item;
+                    } else {
+                        break;
+                    }
+                }
+
+                sidebarLinks.forEach(link => {
+                    link.classList.remove("active");
+                });
+
+                current.link.classList.add("active");
+            }
+
+            let ticking = false;
+
+            function requestActiveUpdate() {
+                if (ticking) return;
+
+                ticking = true;
+
+                window.requestAnimationFrame(() => {
+                    updateActiveLink();
+                    ticking = false;
+                });
+            }
+
+            window.addEventListener(
+                "scroll",
+                requestActiveUpdate,
+                { passive: true }
+            );
+
+            window.addEventListener(
+                "resize",
+                requestActiveUpdate
+            );
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    window.setTimeout(updateActiveLink, 350);
+                });
+            });
+
+            updateActiveLink();
+        });
+    </script>
+
+
+    <!-- Scroll Reveal Animation -->
+    <script src="reveal.js"></script>
+
+    <!-- Mobile Navigation -->
+    <script src="mobile-nav.js"></script>
+
+</body>
+</html>
