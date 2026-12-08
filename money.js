@@ -1,13 +1,14 @@
 /* ========================================
    FLOATING MONEY ANIMATION
    Gini Portfolio
-   ======================================== */
+   Dense, continuous screen-wide animation
+======================================== */
 
 (() => {
     "use strict";
 
-    const MAX_PARTICLES = 35;
-    const SPAWN_INTERVAL = 0.65;
+    const MAX_PARTICLES = 100;
+    const SPAWN_INTERVAL = 0.16;
 
     const COLORS = [
         "#B99A55",
@@ -75,12 +76,16 @@
         // CREATE DOLLAR SIGN PARTICLES
         // ========================================
 
-        function createParticle() {
-            const size = 12 + Math.random() * 19;
+        function createParticle(initial = false) {
+            const size = 13 + Math.random() * 23;
+            const lifetime = 10 + Math.random() * 12;
 
             return {
                 x: Math.random() * width,
-                y: height + size,
+
+                y: initial
+                    ? Math.random() * height
+                    : height + size,
 
                 size,
 
@@ -88,30 +93,32 @@
                     Math.floor(Math.random() * COLORS.length)
                 ],
 
-                opacity: 0.35 + Math.random() * 0.45,
+                opacity: 0.40 + Math.random() * 0.50,
 
-                life: 0,
-                maxLife: 9 + Math.random() * 9,
+                life: initial
+                    ? Math.random() * lifetime * 0.65
+                    : 0,
 
-                speedY: 12 + Math.random() * 23,
-                speedX: (Math.random() - 0.5) * 15,
+                maxLife: lifetime,
+
+                speedY: 12 + Math.random() * 25,
+                speedX: (Math.random() - 0.5) * 22,
 
                 wobble: Math.random() * Math.PI * 2,
-                wobbleSpeed: 0.5 + Math.random() * 1.2,
+                wobbleSpeed: 0.5 + Math.random() * 1.5,
 
-                rotation: (Math.random() - 0.5) * 0.35,
-                rotationSpeed: (Math.random() - 0.5) * 0.15
+                rotation: (Math.random() - 0.5) * 0.55,
+                rotationSpeed: (Math.random() - 0.5) * 0.2
             };
         }
 
         // ========================================
-        // DRAW DOLLAR SIGN
+        // DRAW DOLLAR SIGNS
         // ========================================
 
         function drawParticle(particle) {
             const progress = particle.life / particle.maxLife;
 
-            // Fade in at the beginning and fade out at the end.
             const fadeIn = Math.min(progress * 3, 1);
             const fadeOut = Math.min((1 - progress) * 3, 1);
 
@@ -125,7 +132,7 @@
             const wobbleX = Math.sin(
                 particle.wobble +
                 particle.life * particle.wobbleSpeed
-            ) * 12;
+            ) * 14;
 
             const centerX = particle.x + wobbleX;
 
@@ -142,7 +149,7 @@
             context.textBaseline = "middle";
 
             context.shadowColor = particle.color;
-            context.shadowBlur = 5;
+            context.shadowBlur = 7;
 
             context.fillText("$", 0, 0);
 
@@ -163,9 +170,9 @@
 
             return (
                 particle.life < particle.maxLife &&
-                particle.y > -50 &&
-                particle.x > -80 &&
-                particle.x < width + 80
+                particle.y > -60 &&
+                particle.x > -90 &&
+                particle.x < width + 90
             );
         }
 
@@ -186,13 +193,12 @@
 
                 context.clearRect(0, 0, width, height);
 
-                // Stop creating particles while the page is hidden.
                 if (document.hidden) {
                     previousTime = null;
                     return;
                 }
 
-                // Generate new dollar signs gradually.
+                // Continuously create new dollar signs.
                 spawnAccumulator += delta;
 
                 while (
@@ -203,7 +209,7 @@
                     particles.push(createParticle());
                 }
 
-                // Update and draw existing particles.
+                // Update and draw all particles.
                 particles = particles.filter(particle => {
                     const alive = updateParticle(particle, delta);
 
@@ -226,10 +232,15 @@
         }
 
         // ========================================
-        // INITIALIZE
+        // INITIALIZE ANIMATION
         // ========================================
 
         resizeCanvas();
+
+        // Fill the screen immediately.
+        for (let i = 0; i < MAX_PARTICLES; i++) {
+            particles.push(createParticle(true));
+        }
 
         window.addEventListener(
             "resize",
