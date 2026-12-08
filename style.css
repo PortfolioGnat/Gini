@@ -1,0 +1,431 @@
+/* ========================================
+   GINI PORTFOLIO — GLOBAL STYLING
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+    background-color: #202724;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #E8DCC3;
+    line-height: 1.7;
+    background: transparent;
+    position: relative;
+    isolation: isolate;
+}
+
+/* ========================================
+   FIXED DOLLAR-BILL BACKGROUND
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(
+            rgba(20, 35, 27, 0.48),
+            rgba(20, 35, 27, 0.62)
+        ),
+        url("gini-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ========================================
+   SIDEBAR NAVIGATION
+======================================== */
+
+nav.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 30px 20px;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    background: rgba(17, 29, 23, 0.91);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-right: 1px solid rgba(185, 154, 85, 0.45);
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+nav.sidebar h2,
+nav.sidebar h3 {
+    color: #D6BD83;
+}
+
+nav.sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+nav.sidebar a {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    margin: 4px 0;
+
+    color: #E8DCC3;
+    text-decoration: none;
+
+    border-radius: 7px;
+    border-left: 3px solid transparent;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+nav.sidebar a:hover {
+    color: #F5E9C9;
+    background: rgba(185, 154, 85, 0.15);
+    transform: translateX(4px);
+}
+
+nav.sidebar a.active {
+    color: #F5E9C9;
+    background: rgba(185, 154, 85, 0.18);
+    border-left-color: #B99A55;
+    box-shadow: 0 0 12px rgba(185, 154, 85, 0.13);
+}
+
+.sidebar .side-group-title,
+.sidebar .visual-nav-title {
+    color: #D6BD83 !important;
+}
+
+/* ========================================
+   WEBSITE CONTENT
+======================================== */
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    margin-left: 250px;
+    min-height: 100vh;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+
+    background: rgba(17, 29, 23, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(185, 154, 85, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    font-size: 2.6rem;
+    margin-bottom: 10px;
+
+    background: linear-gradient(
+        100deg,
+        #E8DCC3,
+        #B99A55,
+        #F2E7CD
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 9px rgba(185, 154, 85, 0.2));
+}
+
+header p {
+    color: #E8DCC3;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* ========================================
+   FROSTED GLASS CONTENT CARDS
+======================================== */
+
+section {
+    background: rgba(24, 36, 29, 0.88);
+    backdrop-filter: blur(17px) saturate(130%);
+    -webkit-backdrop-filter: blur(17px) saturate(130%);
+
+    border: 1px solid rgba(185, 154, 85, 0.45);
+    border-radius: 15px;
+
+    padding: 28px;
+    margin-bottom: 28px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-4px);
+    background: rgba(19, 32, 25, 0.94);
+    border-color: rgba(214, 189, 131, 0.85);
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(185, 154, 85, 0.2);
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+section h2,
+section h3 {
+    color: #D6BD83;
+    text-shadow: 0 0 7px rgba(185, 154, 85, 0.15);
+}
+
+section h2 {
+    margin-top: 0;
+}
+
+section h3 {
+    margin-top: 25px;
+}
+
+/* ========================================
+   VISUALIZATION IMAGES
+======================================== */
+
+section img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+
+    border: 1px solid rgba(185, 154, 85, 0.55);
+    border-radius: 12px;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+   CODE BLOCKS
+======================================== */
+
+pre {
+    overflow-x: auto;
+    padding: 20px;
+
+    background: rgba(9, 17, 12, 0.95);
+    color: #E8DCC3;
+
+    border: 1px solid rgba(185, 154, 85, 0.35);
+    border-radius: 10px;
+
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+code {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+
+a {
+    color: #D6BD83;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #F5E9C9;
+    text-decoration: underline;
+}
+
+/* ========================================
+   LISTS
+======================================== */
+
+section ul,
+section ol {
+    padding-left: 25px;
+}
+
+section li {
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+footer {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+    padding: 25px;
+
+    background: rgba(17, 29, 23, 0.88);
+    border-top: 1px solid rgba(185, 154, 85, 0.4);
+
+    color: #D6BD83;
+}
+
+/* ========================================
+   SCROLL REVEAL ANIMATION
+======================================== */
+
+html.reveal-ready main section {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0s linear 0.8s;
+
+    will-change: opacity, transform;
+}
+
+html.reveal-ready main section.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0s;
+}
+
+html.reveal-ready main section.is-visible:hover {
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+
+    body::before {
+        background-position: center;
+    }
+
+    nav.sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid rgba(185, 154, 85, 0.4);
+    }
+
+    .page-content {
+        margin-left: 0;
+    }
+
+    header {
+        padding: 40px 15px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    section {
+        padding: 20px;
+        backdrop-filter: blur(13px);
+        -webkit-backdrop-filter: blur(13px);
+    }
+
+    section:hover,
+    html.reveal-ready main section.is-visible:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    html.reveal-ready main section,
+    html.reveal-ready main section.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+        transition: none;
+        will-change: auto;
+    }
+}
